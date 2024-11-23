@@ -4,7 +4,9 @@
     
     <head>
         <meta charset="utf-8">
+        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
         <title>AiCam</title>
+
         <meta content="width=device-width, initial-scale=1.0" name="viewport">
         <meta content="Free HTML Templates" name="keywords">
         <meta content="Free HTML Templates" name="description">
@@ -56,13 +58,47 @@
                 direction: ltr;
             }
         </style>
+
+
+        <style>
+            /* تصميم السهم بجانب النص */
+            .dropdown-toggle::after {
+                content: "▼";
+                /* رمز السهم */
+                font-size: 12px;
+                margin-right: 5px;
+                display: inline-block;
+                transform: rotate(0deg);
+                transition: transform 0.3s ease-in-out;
+            }
+        
+            /* عند فتح القائمة، يدور السهم */
+            .dropdown.show .dropdown-toggle::after {
+                transform: rotate(180deg);
+            }
+        
+            /* تحسين مظهر القائمة الفرعية */
+            .dropdown-menu {
+                border-radius: 8px;
+                box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+                background-color: #f8f9fa;
+                /* لون خلفية القائمة */
+            }
+        
+            .dropdown-item:hover {
+                background-color: #ddd;
+                /* لون تمييز عند التمرير */
+            }
+        </style>
+
+
     </head>
     
     <body>
         <!-- Navbar Start -->
-        <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-3 py-lg-0 px-3 px-lg-0">
+        <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-3 px-3">
             <a href="index.html" class="navbar-brand ms-lg-5">
-                <h1 class="display-5 m-0 text-primary">Ai<span class="text-secondary">Cam</span></h1>
+                <img src="img/AiCam_logo.jpg" alt="AiCam Logo" style="height: 80px; width: auto;">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
@@ -71,9 +107,8 @@
                 <div class="navbar-nav me-auto py-0">
                     <a href="index.html" class="nav-item nav-link active">الرئيسية</a>
                     <a href="about.html" class="nav-item nav-link">من نحن</a>
-                    <!-- Start Dropdown for "خدماتنا" -->
                     <div class="nav-item dropdown">
-                        <a href="service.html" class="nav-item nav-link">خدماتنا</a>
+                        <a href="#" class="nav-item nav-link dropdown-toggle" id="servicesToggle">خدماتنا</a>
                         <div class="dropdown-menu">
                             <a href="attendance-devices.html" class="dropdown-item">أجهزة حضور وانصراف بالبصمة</a>
                             <a href="surveillance_cameras.html" class="dropdown-item">كاميرات المراقبة</a>
@@ -90,12 +125,44 @@
                         </div>
                     </div>
                     <a href="contact.html" class="nav-item nav-link">اتصل بنا</a>
+                    
                     <a href="tel:01206533334" class="nav-item nav-link nav-contact bg-secondary text-white px-5 ms-lg-5">
                         <i class="bi bi-telephone-outbound me-2"></i>01206533334
                     </a>
                 </div>
             </div>
         </nav>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const dropdownLink = document.querySelector('.dropdown-toggle');
+                const dropdownMenu = document.querySelector('.dropdown-menu');
+
+                dropdownLink.addEventListener('click', function (e) {
+                    e.preventDefault(); // منع التنقل الافتراضي
+                    const isMenuOpen = dropdownMenu.classList.contains('show');
+
+                    if (!isMenuOpen) {
+                        // إذا لم تكن القائمة مفتوحة، قم بفتحها
+                        dropdownMenu.classList.add('show');
+                        this.setAttribute('aria-expanded', 'true');
+                    } else {
+                        // إذا كانت القائمة مفتوحة، اسمح بالتنقل إلى صفحة "service.html"
+                        window.location.href = this.getAttribute('href');
+                    }
+                });
+
+                // غلق القائمة عند النقر في أي مكان آخر
+                document.addEventListener('click', function (e) {
+                    if (!e.target.closest('.nav-item.dropdown')) {
+                        dropdownMenu.classList.remove('show');
+                        dropdownLink.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+        </script>
+
+
+
     <!-- Navbar End -->
     <!-- Carousel Start -->
     <div class="container-fluid p-0 mb-5">
@@ -167,7 +234,8 @@
                 <div class="col-lg-7">
                     <div class="mb-4">
                         <h5 class="text-primary text-uppercase" style="letter-spacing: 5px;">من نحن</h5>
-                        <h1 class="display-5 mb-0">AiCamافضل شركة كاميرات مراقبة في مصر
+                        <h1 class="display-5 m-0 text-primary">Ai<span class="text-secondary">Cam</span></h1>
+                        <h1 class="display-5 mb-0">افضل شركة كاميرات مراقبة في مصر
                              توريد وتركيب جميع انواع الكاميرات المراقبة بمختلف الموديلات والماركات
                         العالمية</h1>
                     </div>
@@ -434,29 +502,61 @@
 
     <!DOCTYPE html>
     <html lang="ar">
-        
+    
     <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>AiCam</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <!-- Favicon -->
         <link href="img/favicon.ico" rel="icon">
+        <!-- Fonts -->
         <link
             href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap"
             rel="stylesheet">
+        <!-- Icon Libraries -->
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+        <!-- Libraries CSS -->
         <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
         <link href="lib/animate/animate.min.css" rel="stylesheet">
+        <!-- Bootstrap CSS -->
         <link href="css/bootstrap.min.css" rel="stylesheet">
+        <!-- Custom CSS -->
         <link href="css/style.css" rel="stylesheet">
     
         <style>
-            /* WhatsApp Button Style */
-            .whatsapp-btn {
+            /* Floating Button Container */
+            .floating-buttons {
                 position: fixed;
                 bottom: 35px;
                 left: 30px;
                 z-index: 1000;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+    
+            /* Call Button Style */
+            .call-btn {
+                background-color: #007BFF;
+                color: white;
+                border-radius: 50%;
+                padding: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 30px;
+                text-decoration: none;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                transition: transform 0.2s ease-in-out;
+            }
+    
+            .call-btn:hover {
+                transform: scale(1.1);
+            }
+    
+            /* WhatsApp Button Style */
+            .whatsapp-btn {
                 background-color: #25D366;
                 color: white;
                 border-radius: 50%;
@@ -467,7 +567,7 @@
                 font-size: 30px;
                 text-decoration: none;
                 box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-                transition: transform 0.2s;
+                transition: transform 0.2s ease-in-out;
             }
     
             .whatsapp-btn:hover {
@@ -475,12 +575,24 @@
             }
         </style>
     </head>
+    
     <body>
-        <!-- WhatsApp Button -->
-        <a href="https://web.whatsapp.com/send?phone=201206533334&text=" class="whatsapp-btn" target="_blank"
-            aria-label="Open WhatsApp Chat">
-            <i class="fab fa-whatsapp"></i>
-        </a>
+        <!-- Your existing content here -->
+    
+        <!-- Floating Buttons -->
+        <div class="floating-buttons">
+            <!-- Call Button -->
+            <a href="tel:01206533334" class="call-btn" aria-label="Call directly to 01206533334">
+                <i class="fas fa-phone-alt"></i>
+            </a>
+    
+            <!-- WhatsApp Button -->
+            <a href="https://web.whatsapp.com/send?phone=201206533334&text=" class="whatsapp-btn" target="_blank"
+                aria-label="Open WhatsApp Chat">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    
         <!-- JavaScript Libraries -->
         <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -488,9 +600,8 @@
         <script src="lib/easing/easing.min.js"></script>
         <script src="lib/waypoints/waypoints.min.js"></script>
         <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+        <!-- Custom JavaScript -->
         <script src="js/main.js"></script>
-    </body>
-    </html>
-    
 </body>
+    
 </html>

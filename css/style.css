@@ -5,6 +5,10 @@
     --light: #ECF4FF;
     --dark: #120F2D;
 }
+::selection {
+    color: rgb(17, 16, 16);
+    background: yellow;
+}
 
 [class^=flaticon-]:before,
 [class*=" flaticon-"]:before,
