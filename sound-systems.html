@@ -3,11 +3,12 @@
 
 <head>
     <meta charset="utf-8">
-    <title>AiCam</title>
     <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <title>AiCam</title>
+
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free HTML Templates" name="keywords">
-    <meta content="Free HTML Templates" name="description">
+    <meta content="AiCam" name="keywords">
+    <meta content="AiCam" name="description">
 
     <!-- Favicon -->
     <link href="img/favicon.ico" rel="icon">
@@ -32,8 +33,14 @@
 
     <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
-
-    <!-- Custom Style for Right-aligning and Hover Dropdown -->
+    <!-- Custom Style for RTL and Hover Dropdown -->
+    <style>
+        /* Show dropdown on hover */
+        .nav-item.dropdown:hover .dropdown-menu {
+            display: block;
+            text-align: right;
+        }
+    </style>
     <style>
         /* Right-to-left text direction for Arabic */
         body {
@@ -50,16 +57,47 @@
             direction: ltr;
         }
     </style>
+
+
+    <style>
+        /* تصميم السهم بجانب النص */
+        .dropdown-toggle::after {
+            content: "▼";
+            /* رمز السهم */
+            font-size: 12px;
+            margin-right: 5px;
+            display: inline-block;
+            transform: rotate(0deg);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* عند فتح القائمة، يدور السهم */
+        .dropdown.show .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        /* تحسين مظهر القائمة الفرعية */
+        .dropdown-menu {
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+            /* لون خلفية القائمة */
+        }
+
+        .dropdown-item:hover {
+            background-color: #ddd;
+            /* لون تمييز عند التمرير */
+        }
+    </style>
+
+
 </head>
 
 <body>
     <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-3 py-lg-0 px-3 px-lg-0">
-        <!-- <a href="index.html" class="navbar-brand ms-lg-5">
-            <h1 class="display-5 m-0 text-primary">Ai<span class="text-secondary">Cam</span></h1>
-        </a> -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-0 px-3">
         <a href="index.html" class="navbar-brand ms-lg-5">
-            <img src="img/AiCam_logo.jpg" alt="AiCam Logo" style="height: 80px; width: auto;">
+            <img src="img/AiCam_logo.jpg" alt="AiCam Logo" style="height: 40px; width: auto;">
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
             <span class="navbar-toggler-icon"></span>
@@ -70,8 +108,8 @@
                 <a href="about.html" class="nav-item nav-link ">من نحن</a>
                 <!-- Start Dropdown for "خدماتنا" -->
                 <div class="nav-item dropdown">
-                    <a href="service.html" class="nav-item nav-link">خدماتنا</a>
-                    <div class="dropdown-menu dropdown-menu-end">
+                    <a href="service.html" class="nav-item nav-link dropdown-toggle" id="servicesToggle">خدماتنا</a>
+                    <div class="dropdown-menu">
                         <a href="attendance-devices.html" class="dropdown-item">أجهزة حضور وانصراف بالبصمة</a>
                         <a href="surveillance_cameras.html" class="dropdown-item">كاميرات المراقبة</a>
                         <a href="clothing-theft-gates.html" class="dropdown-item">بوابات انذار سرقة الملابس</a>
@@ -85,26 +123,57 @@
                         <a href="customer-queue-systems.html" class="dropdown-item">أنظمة انتظار العملاء</a>
                         <a href="computer-maintenance.html" class="dropdown-item">صيانة أجهزة الكمبيوتر والسيرفرات</a>
                     </div>
-
-                    <head>
-                        <!-- Existing CSS and meta tags here -->
-                        <style>
-                            /* Right-align text in dropdown items */
-                            .dropdown-menu .dropdown-item {
-                                text-align: right;
-                            }
-                        </style>
-                    </head>
-
                 </div>
-
-
                 <a href="contact.html" class="nav-item nav-link">اتصل بنا</a>
-                <a href="tel:01206533334" class="nav-item nav-link nav-contact bg-secondary text-white px-5 ms-lg-5"><i
-                        class="bi bi-telephone-outbound me-2"></i>01206533334</a>
-            </div>
-        </div>
-    </nav>
+                
+                <a href="tel:01206533334" class="nav-item nav-link nav-contact bg-secondary text-white px-5 ms-lg-5">
+                    <i class="bi bi-telephone-outbound me-2"></i>01206533334
+                </a>
+                </div>
+                </div>
+                </nav>
+                <script>
+                    document.addEventListener('click', function (event) {
+                        // Get the navbar collapse element
+                        const navbarCollapse = document.getElementById('navbarCollapse');
+
+                        // Check if the click is outside the navbar and it's currently open
+                        if (!navbarCollapse.contains(event.target) && navbarCollapse.classList.contains('show')) {
+                            // Collapse the navbar
+                            const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                                toggle: true
+                            });
+                        }
+                    });
+                </script>
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const dropdownLink = document.querySelector('.dropdown-toggle');
+                        const dropdownMenu = document.querySelector('.dropdown-menu');
+
+                        dropdownLink.addEventListener('click', function (e) {
+                            e.preventDefault(); // منع التنقل الافتراضي
+                            const isMenuOpen = dropdownMenu.classList.contains('show');
+
+                            if (!isMenuOpen) {
+                                // إذا لم تكن القائمة مفتوحة، قم بفتحها
+                                dropdownMenu.classList.add('show');
+                                this.setAttribute('aria-expanded', 'true');
+                            } else {
+                                // إذا كانت القائمة مفتوحة، اسمح بالتنقل إلى صفحة "service.html"
+                                window.location.href = this.getAttribute('href');
+                            }
+                        });
+
+                        // غلق القائمة عند النقر في أي مكان آخر
+                        document.addEventListener('click', function (e) {
+                            if (!e.target.closest('.nav-item.dropdown')) {
+                                dropdownMenu.classList.remove('show');
+                                dropdownLink.setAttribute('aria-expanded', 'false');
+                            }
+                        });
+                    });
+                </script>
     <!-- Navbar End -->
 
 
@@ -296,7 +365,7 @@
                     <h3 class="text-white mb-4">تواصل معنا</h3>
                     <p class="mb-2"><i class="bi bi-geo-alt text-primary me-2"></i>العبور - الحي الثاني - سنترال وي</p>
                     <p class="mb-2" style="font-size: 0.9em;">
-                        <i class="bi bi-envelope-open text-primary me-2"></i>mohammed.sayed.ward@gmail.com
+                        <i class="bi bi-envelope-open text-primary me-2"></i>aicameg100@gmail.com
                     </p>
                     <p class="mb-2"><i class="bi bi-telephone text-primary me-2"></i>01206533334</p>
                     <p class="mb-0"><i class="bi bi-telephone text-primary me-2"></i>01040893883</p>
@@ -305,14 +374,15 @@
                 <div class="col-lg-3 col-md-6">
                     <h3 class="text-white mb-4">تابعنا</h3>
                     <div class="d-flex">
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded me-2" href="https://x.com"><i
-                                class="fab fa-twitter fw-normal"></i></a>
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded me-2" href="https://www.facebook.com/"><i
-                                class="fab fa-facebook-f fw-normal"></i></a>
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded me-2" href="https://www.linkedin.com"><i
-                                class="fab fa-linkedin-in fw-normal"></i></a>
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded me-2" href="https://www.instagram.com"><i
-                                class="fab fa-instagram fw-normal"></i></a>
+                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.facebook.com/share/1WicyDrQWG/"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.youtube.com/@Ai_Cam-1"><i
+                                class="fab fa-youtube"></i></a>
+                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.instagram.com/aicam333/"><i
+                                class="fab fa-instagram"></i></a>
+                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.linkedin.com"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://x.com"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
              
@@ -343,17 +413,18 @@
         }
     </style>
 
+   
+    <!-- Footer Bottom -->
     <div class="container-fluid bg-primary text-light py-4">
         <div class="container">
-            <div class="row g-5">
+            <div class="row">
                 <div class="col-md-6 text-center text-md-start">
-                    <p class="mb-md-0">All Rights Reserved to<a class="text-white border-bottom"
-                            href="file:///D:/Downloads/AiCam_website/AiCam/index.html"> AiCam</a> 2024</p>
+                    <p class="mb-md-0">All Rights Reserved to <a class="text-white border-bottom"
+                            href="index.html">AiCam</a> 2024</p>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
                     <p class="mb-0">Designed by <a class="text-white border-bottom"
-                            href="https://www.linkedin.com/in/mohamed2mohsen?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">Mohamed
-                            Mohsen</a></p>
+                            href="https://www.linkedin.com/in/mohamed2mohsen">Mohamed Mohsen</a></p>
                 </div>
             </div>
         </div>
@@ -459,10 +530,23 @@
             </a>
     
             <!-- WhatsApp Button -->
-            <a href="https://web.whatsapp.com/send?phone=201206533334&text=" class="whatsapp-btn" target="_blank"
-                aria-label="Open WhatsApp Chat">
+            
+            <a id="whatsapp-link" class="whatsapp-btn" target="_blank" aria-label="Open WhatsApp Chat">
                 <i class="fab fa-whatsapp"></i>
             </a>
+            
+            <script>
+                // Detect device type and update the WhatsApp link
+                const whatsappNumber = "201206533334";
+                const message = ""; // Pre-fill a message if desired
+                const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                const whatsappLink = isMobile
+                    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+                    : `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(message)}`;
+
+                document.getElementById("whatsapp-link").href = whatsappLink;
+            </script>
+
         </div>
     
         <!-- JavaScript Libraries -->

@@ -1,129 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar">
 
-    <!DOCTYPE html>
-    <html lang="ar">
-    
-    <head>
-        <meta charset="utf-8">
-        <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
-        <title>AiCam</title>
+<head>
+    <meta charset="utf-8">
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <title>AiCam</title>
 
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="Free HTML Templates" name="keywords">
-        <meta content="Free HTML Templates" name="description">
-    
-        <!-- Favicon -->
-        <link href="img/favicon.ico" rel="icon">
-    
-        <!-- Google Web Fonts -->
-        <link rel="preconnect" href="https://fonts.gstatic.com">
-        <link
-            href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap"
-            rel="stylesheet">
-    
-        <!-- Icon Font Stylesheet -->
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-        <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
-    
-        <!-- Libraries Stylesheet -->
-        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-        <link href="lib/animate/animate.min.css" rel="stylesheet">
-    
-        <!-- Customized Bootstrap Stylesheet -->
-        <link href="css/bootstrap.min.css" rel="stylesheet">
-    
-        <!-- Template Stylesheet -->
-        <link href="css/style.css" rel="stylesheet">
-        <!-- Custom Style for RTL and Hover Dropdown -->
-        <style>
-            /* Show dropdown on hover */
-            .nav-item.dropdown:hover .dropdown-menu {
-                display: block;
-                text-align: right;
-            }
-        </style>
-        <style>
-            /* Right-to-left text direction for Arabic */
-            body {
-                direction: rtl;
-                text-align: right;
-            }
-    
-            /* Show dropdown on hover */
-            .nav-item.dropdown:hover .dropdown-menu {
-                display: block;
-            }
-    
-            .navbar-brand h1 {
-                direction: ltr;
-            }
-        </style>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="AiCam" name="keywords">
+    <meta content="AiCam" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <!-- Custom Style for RTL and Hover Dropdown -->
+    <style>
+        /* Show dropdown on hover */
+        .nav-item.dropdown:hover .dropdown-menu {
+            display: block;
+            text-align: right;
+        }
+    </style>
+    <style>
+        /* Right-to-left text direction for Arabic */
+        body {
+            direction: rtl;
+            text-align: right;
+        }
+
+        /* Show dropdown on hover */
+        .nav-item.dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .navbar-brand h1 {
+            direction: ltr;
+        }
+    </style>
 
 
-        <style>
-            /* تصميم السهم بجانب النص */
-            .dropdown-toggle::after {
-                content: "▼";
-                /* رمز السهم */
-                font-size: 12px;
-                margin-right: 5px;
-                display: inline-block;
-                transform: rotate(0deg);
-                transition: transform 0.3s ease-in-out;
-            }
+    <style>
+        /* تصميم السهم بجانب النص */
+        .dropdown-toggle::after {
+            content: "▼";
+            /* رمز السهم */
+            font-size: 12px;
+            margin-right: 5px;
+            display: inline-block;
+            transform: rotate(0deg);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* عند فتح القائمة، يدور السهم */
+        .dropdown.show .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        /* تحسين مظهر القائمة الفرعية */
+        .dropdown-menu {
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+            /* لون خلفية القائمة */
+        }
+
+        .dropdown-item:hover {
+            background-color: #ddd;
+            /* لون تمييز عند التمرير */
+        }
+                /* Smaller size for the navbar */
+                /* CSS to make the phone number tab smaller */
+        .small-tab .nav-contact {
+            font-size: 12px;  /* Smaller font size */
+            padding: 5px 8px;  /* Adjust padding */
+            height: 8px;  /* Smaller height */
+        }
+
+        /* CSS to make the entire navbar smaller */
+        .small-tab .navbar {
+            padding: 5px 0;  /* Adjust padding for the navbar */
+        }
+
+        .small-tab .navbar-nav a {
+            font-size: 12px;  /* Smaller font size for the navbar links */
+            padding: 5px 10px;  /* Adjust padding for links */
+        }
         
-            /* عند فتح القائمة، يدور السهم */
-            .dropdown.show .dropdown-toggle::after {
-                transform: rotate(180deg);
-            }
-        
-            /* تحسين مظهر القائمة الفرعية */
-            .dropdown-menu {
-                border-radius: 8px;
-                box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-                background-color: #f8f9fa;
-                /* لون خلفية القائمة */
-            }
-        
-            .dropdown-item:hover {
-                background-color: #ddd;
-                /* لون تمييز عند التمرير */
-            }
-        </style>
 
 
-    </head>
-    
-    <body>
-        <!-- Navbar Start -->
-        <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-3 px-3">
-            <a href="index.html" class="navbar-brand ms-lg-5">
-                <img src="img/AiCam_logo.jpg" alt="AiCam Logo" style="height: 80px; width: auto;">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarCollapse">
-                <div class="navbar-nav me-auto py-0">
+      
+    </style>
+
+
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-0 px-3">
+        <a href="index.html" class="navbar-brand ms-lg-5">
+            <img src="img/AiCam_logo.jpg" alt="AiCam Logo" style="height: 40px; width: auto;">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav me-auto py-0">
                     <a href="index.html" class="nav-item nav-link active">الرئيسية</a>
                     <a href="about.html" class="nav-item nav-link">من نحن</a>
-                    <div class="nav-item dropdown">
-                        <a href="#" class="nav-item nav-link dropdown-toggle" id="servicesToggle">خدماتنا</a>
-                        <div class="dropdown-menu">
-                            <a href="attendance-devices.html" class="dropdown-item">أجهزة حضور وانصراف بالبصمة</a>
-                            <a href="surveillance_cameras.html" class="dropdown-item">كاميرات المراقبة</a>
-                            <a href="clothing-theft-gates.html" class="dropdown-item">بوابات انذار سرقة الملابس</a>
-                            <a href="home-theft-devices.html" class="dropdown-item">أجهزة انذار ضد سرقة المنازل</a>
-                            <a href="access-control.html" class="dropdown-item">أجهزة اكسس كنترول</a>
-                            <a href="home-intercom.html" class="dropdown-item">انتركم منزلي وفتح الباب</a>
-                            <a href="internal-switchboards.html" class="dropdown-item">توريد وتركيب سنترالات داخلية</a>
-                            <a href="sound-systems.html" class="dropdown-item">أجهزة ساوند سيستم – انظمة صوتية</a>
-                            <a href="cash-machines.html" class="dropdown-item">ماكينات الكاشير</a>
-                            <a href="call-center-systems.html" class="dropdown-item">أنظمة كول سنتر</a>
-                            <a href="customer-queue-systems.html" class="dropdown-item">أنظمة انتظار العملاء</a>
-                            <a href="computer-maintenance.html" class="dropdown-item">صيانة أجهزة الكمبيوتر والسيرفرات</a>
-                        </div>
+                <div class="nav-item dropdown">
+                    <a href="service.html" class="nav-item nav-link dropdown-toggle" id="servicesToggle">خدماتنا</a>
+                    <div class="dropdown-menu">
+                        <a href="attendance-devices.html" class="dropdown-item">أجهزة حضور وانصراف بالبصمة</a>
+                        <a href="surveillance_cameras.html" class="dropdown-item">كاميرات المراقبة</a>
+                        <a href="clothing-theft-gates.html" class="dropdown-item">بوابات انذار سرقة الملابس</a>
+                        <a href="home-theft-devices.html" class="dropdown-item">أجهزة انذار ضد سرقة المنازل</a>
+                        <a href="access-control.html" class="dropdown-item">أجهزة اكسس كنترول</a>
+                        <a href="home-intercom.html" class="dropdown-item">انتركم منزلي وفتح الباب</a>
+                        <a href="internal-switchboards.html" class="dropdown-item">توريد وتركيب سنترالات داخلية</a>
+                        <a href="sound-systems.html" class="dropdown-item">أجهزة ساوند سيستم – انظمة صوتية</a>
+                        <a href="cash-machines.html" class="dropdown-item">ماكينات الكاشير</a>
+                        <a href="call-center-systems.html" class="dropdown-item">أنظمة كول سنتر</a>
+                        <a href="customer-queue-systems.html" class="dropdown-item">أنظمة انتظار العملاء</a>
+                        <a href="computer-maintenance.html" class="dropdown-item">صيانة أجهزة الكمبيوتر والسيرفرات</a>
                     </div>
+                </div>
                     <a href="contact.html" class="nav-item nav-link">اتصل بنا</a>
                     
                     <a href="tel:01206533334" class="nav-item nav-link nav-contact bg-secondary text-white px-5 ms-lg-5">
@@ -133,9 +153,24 @@
             </div>
         </nav>
         <script>
+            document.addEventListener('click', function (event) {
+                // Get the navbar collapse element
+                const navbarCollapse = document.getElementById('navbarCollapse');
+
+                // Check if the click is outside the navbar and it's currently open
+                if (!navbarCollapse.contains(event.target) && navbarCollapse.classList.contains('show')) {
+                    // Collapse the navbar
+                    const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                        toggle: true
+                    });
+                }
+            });
+        </script>
+        <script>
             document.addEventListener("DOMContentLoaded", function () {
                 const dropdownLink = document.querySelector('.dropdown-toggle');
                 const dropdownMenu = document.querySelector('.dropdown-menu');
+                const dropdownMenu_1 = document.querySelector('.nav-item.dropdown');
 
                 dropdownLink.addEventListener('click', function (e) {
                     e.preventDefault(); // منع التنقل الافتراضي
@@ -157,11 +192,21 @@
                         dropdownMenu.classList.remove('show');
                         dropdownLink.setAttribute('aria-expanded', 'false');
                     }
+                   
+
                 });
             });
+            document.addEventListener("DOMContentLoaded", function () {
+                    // Check if the current page is service.html
+                    if (window.location.pathname.includes("service.html")) {
+                        // Add class to navbar to make it smaller
+                        document.querySelector('nav').classList.add('small-tab');
+                    }
+                });
+
+
         </script>
-
-
+        
 
     <!-- Navbar End -->
     <!-- Carousel Start -->
@@ -223,7 +268,55 @@
     </div>
     <!-- Carousel End -->
     <!-- About Start -->
+
     <div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row gx-5">
+                <div class="col-lg-5 mb-5 mb-lg-0" style="min-height: 500px;">
+                    <div class="position-relative h-100">
+                        <img class="position-absolute w-100 h-100 rounded wow zoomIn" data-wow-delay="0.3s"
+                            src="img/about.jpg" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="mb-4">
+                        <h5 class="text-primary text-uppercase" style="letter-spacing: 5px;">من نحن</h5>
+                        <h1 class="display-5 m-0 text-primary">Ai<span class="text-secondary">Cam</span></h1>
+                        <h1 class="display-5 mb-0">افضل شركة كاميرات مراقبة في مصر
+                            توريد وتركيب جميع انواع الكاميرات المراقبة بمختلف الموديلات والماركات
+                            العالمية</h1>
+                    </div>
+                    <p class="mb-4">AiCam لماذا شركة ايكام هي شريكك المثالي دائما
+                        تعرف على اهم ثلاثة اسباب تجعلك تختار شركة ايكام وتستفيد بما تقدمه من خدمات وحلول...
+                        افضل اسعار في السوق المصري.
+                        ضمان حقيقي لمنتجاتنا.
+                        أفضل خدمة ما بعد البيع لعملاءنا.</p>
+                    <!-- <div class="row g-3">
+                        <div class="col-sm-6 wow zoomIn" data-wow-delay="0.6s">
+                            <div class="bg-primary d-flex flex-column justify-content-center text-center border-bottom border-5 border-secondary rounded p-3"
+                                style="height: 200px;">
+                                <i class="fa fa-star fa-4x text-white mb-4"></i>
+                                <h4 class="text-white mb-0">15 سنه خبره</h4>
+                            </div>
+                        </div>
+                    </div> -->
+                    <!-- Add the embedded video here -->
+                    <div class="video-container mt-4">
+                        <iframe width="100%" height="315" src="https://www.youtube.com/embed/zWMH25wsMHg" frameborder="0"
+                            allowfullscreen></iframe>
+                    </div>
+                    <p class="mb-4">بعض السيناريوهات</p>
+                    <div class="video-container mt-4">
+                        <iframe width="100%" height="315" src="https://www.youtube.com/embed/_EarC65RMqw" frameborder="0"
+                            allowfullscreen></iframe>
+                    </div>
+
+              
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
         <div class="container">
             <div class="row gx-5">
                 <div class="col-lg-5 mb-5 mb-lg-0" style="min-height: 500px;">
@@ -262,7 +355,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> -->
     <!-- About End -->
     <!-- Services Start -->
     <div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
@@ -425,7 +518,7 @@
                     <h3 class="text-white mb-4">تواصل معنا</h3>
                     <p class="mb-2"><i class="bi bi-geo-alt text-primary me-2"></i>العبور - الحي الثاني - سنترال وي </p>
                     <p class="mb-2" style="font-size: 0.9em;">
-                        <i class="bi bi-envelope-open text-primary me-2"></i> mohammed.sayed.ward@gmail.com
+                        <i class="bi bi-envelope-open text-primary me-2"></i> aicameg100@gmail.com
                     </p>
                     <p class="mb-2"><i class="bi bi-telephone text-primary me-2"></i>01206533334</p>
                     <p class="mb-0"><i class="bi bi-telephone text-primary me-2"></i>01040893883</p>
@@ -434,14 +527,17 @@
                 <div class="col-lg-3 col-md-6">
                     <h3 class="text-white mb-4">تابعنا</h3>
                     <div class="d-flex">
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded me-2" href="https://x.com"><i
-                                class="fab fa-twitter fw-normal"></i></a>
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded me-2" href="https://www.facebook.com/"><i
-                                class="fab fa-facebook-f fw-normal"></i></a>
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded me-2" href="https://www.linkedin.com"><i
-                                class="fab fa-linkedin-in fw-normal"></i></a>
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded me-2" href="https://www.instagram.com"><i
-                                class="fab fa-instagram fw-normal"></i></a>
+                    
+                    <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.facebook.com/share/1WicyDrQWG/"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.youtube.com/@Ai_Cam-1"><i
+                            class="fab fa-youtube"></i></a>
+                    <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.instagram.com/aicam333/"><i
+                            class="fab fa-instagram"></i></a>
+                    <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.linkedin.com"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-primary btn-lg-square rounded me-2" href="https://x.com"><i class="fab fa-twitter"></i></a>
+                    
                     </div>
                 </div>
                 
@@ -472,16 +568,17 @@
         }
     </style>
 
+    <!-- Footer Bottom -->
     <div class="container-fluid bg-primary text-light py-4">
         <div class="container">
-            <div class="row g-5">
+            <div class="row">
                 <div class="col-md-6 text-center text-md-start">
-                    <p class="mb-md-0">All Rights Reserved to<a class="text-white border-bottom" href="file:///D:/Downloads/AiCam_website/AiCam/index.html"> AiCam</a> 2024</p>
+                    <p class="mb-md-0">All Rights Reserved to <a class="text-white border-bottom"
+                            href="index.html">AiCam</a> 2024</p>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
                     <p class="mb-0">Designed by <a class="text-white border-bottom"
-                            href="https://www.linkedin.com/in/mohamed2mohsen?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">Mohamed
-                            Mohsen</a></p>
+                            href="https://www.linkedin.com/in/mohamed2mohsen">Mohamed Mohsen</a></p>
                 </div>
             </div>
         </div>
@@ -587,10 +684,23 @@
             </a>
     
             <!-- WhatsApp Button -->
-            <a href="https://web.whatsapp.com/send?phone=201206533334&text=" class="whatsapp-btn" target="_blank"
-                aria-label="Open WhatsApp Chat">
+          
+            <a id="whatsapp-link" class="whatsapp-btn" target="_blank" aria-label="Open WhatsApp Chat">
                 <i class="fab fa-whatsapp"></i>
             </a>
+            
+            <script>
+                // Detect device type and update the WhatsApp link
+                const whatsappNumber = "201206533334";
+                const message = ""; // Pre-fill a message if desired
+                const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                const whatsappLink = isMobile
+                    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+                    : `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(message)}`;
+
+                document.getElementById("whatsapp-link").href = whatsappLink;
+            </script>
+
         </div>
     
         <!-- JavaScript Libraries -->
@@ -602,6 +712,7 @@
         <script src="lib/owlcarousel/owl.carousel.min.js"></script>
         <!-- Custom JavaScript -->
         <script src="js/main.js"></script>
-</body>
+    </body>
+    
     
 </html>

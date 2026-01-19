@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ar">
+
 <head>
     <meta charset="utf-8">
     <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
     <title>AiCam</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free HTML Templates" name="keywords">
-    <meta content="Free HTML Templates" name="description">
-   
 
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="AiCam" name="keywords">
+    <meta content="AiCam" name="description">
 
     <!-- Favicon -->
     <link href="img/favicon.ico" rel="icon">
@@ -33,7 +33,6 @@
 
     <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
-
     <!-- Custom Style for RTL and Hover Dropdown -->
     <style>
         /* Show dropdown on hover */
@@ -41,57 +40,65 @@
             display: block;
             text-align: right;
         }
-
+    </style>
+    <style>
         /* Right-to-left text direction for Arabic */
         body {
             direction: rtl;
             text-align: right;
         }
 
-        /* Navbar Customization */
-        .navbar-nav .nav-link {
-            padding-left: 1rem;
-            padding-right: 1rem;
+        /* Show dropdown on hover */
+        .nav-item.dropdown:hover .dropdown-menu {
+            display: block;
         }
 
-        .navbar-toggler {
-            border: none;
-        }
-
-        /* .navbar-toggler-icon {
-            background-color: #333;
-        } */
-
-        /* Right-align text in dropdown items */
-        .dropdown-menu .dropdown-item {
-            text-align: right;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 991px) {
-            .navbar-nav {
-                text-align: right;
-            }
-        }
-
-        /* Navbar Brand */
         .navbar-brand h1 {
             direction: ltr;
         }
     </style>
 
+
+    <style>
+        /* تصميم السهم بجانب النص */
+        .dropdown-toggle::after {
+            content: "▼";
+            /* رمز السهم */
+            font-size: 12px;
+            margin-right: 5px;
+            display: inline-block;
+            transform: rotate(0deg);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* عند فتح القائمة، يدور السهم */
+        .dropdown.show .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        /* تحسين مظهر القائمة الفرعية */
+        .dropdown-menu {
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+            /* لون خلفية القائمة */
+        }
+
+        .dropdown-item:hover {
+            background-color: #ddd;
+            /* لون تمييز عند التمرير */
+        }
+    </style>
+
+
 </head>
 
 <body>
     <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-3 py-lg-0 px-3 px-lg-0">
-        <!-- <a href="index.html" class="navbar-brand ms-lg-5">
-                    <h1 class="display-5 m-0 text-primary">Ai<span class="text-secondary">Cam</span></h1>
-                </a> -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-0 px-3">
         <a href="index.html" class="navbar-brand ms-lg-5">
-            <img src="img/AiCam_logo.jpg" alt="AiCam Logo" style="height: 80px; width: auto;">
+            <img src="img/AiCam_logo.jpg" alt="AiCam Logo" style="height: 40px; width: auto;">
         </a>
-    
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -102,7 +109,7 @@
 
                 <!-- Start Dropdown for "خدماتنا" -->
                 <div class="nav-item dropdown">
-                    <a href="service.html" class="nav-item nav-link">خدماتنا</a>
+                    <a href="service.html" class="nav-item nav-link dropdown-toggle" id="servicesToggle">خدماتنا</a>
                     <div class="dropdown-menu">
                         <a href="attendance-devices.html" class="dropdown-item">أجهزة حضور وانصراف بالبصمة</a>
                         <a href="surveillance_cameras.html" class="dropdown-item">كاميرات المراقبة</a>
@@ -124,8 +131,50 @@
                     <i class="bi bi-telephone-outbound me-2"></i>01206533334
                 </a>
                 </div>
-             </div>
-            </nav>
+                </div>
+                </nav>
+                <script>
+                    document.addEventListener('click', function (event) {
+                        // Get the navbar collapse element
+                        const navbarCollapse = document.getElementById('navbarCollapse');
+
+                        // Check if the click is outside the navbar and it's currently open
+                        if (!navbarCollapse.contains(event.target) && navbarCollapse.classList.contains('show')) {
+                            // Collapse the navbar
+                            const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                                toggle: true
+                            });
+                        }
+                    });
+                </script>
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const dropdownLink = document.querySelector('.dropdown-toggle');
+                        const dropdownMenu = document.querySelector('.dropdown-menu');
+
+                        dropdownLink.addEventListener('click', function (e) {
+                            e.preventDefault(); // منع التنقل الافتراضي
+                            const isMenuOpen = dropdownMenu.classList.contains('show');
+
+                            if (!isMenuOpen) {
+                                // إذا لم تكن القائمة مفتوحة، قم بفتحها
+                                dropdownMenu.classList.add('show');
+                                this.setAttribute('aria-expanded', 'true');
+                            } else {
+                                // إذا كانت القائمة مفتوحة، اسمح بالتنقل إلى صفحة "service.html"
+                                window.location.href = this.getAttribute('href');
+                            }
+                        });
+
+                        // غلق القائمة عند النقر في أي مكان آخر
+                        document.addEventListener('click', function (e) {
+                            if (!e.target.closest('.nav-item.dropdown')) {
+                                dropdownMenu.classList.remove('show');
+                                dropdownLink.setAttribute('aria-expanded', 'false');
+                            }
+                        });
+                    });
+                </script>
     <!-- Navbar End -->
 
 
@@ -161,15 +210,16 @@
                         <h1 class="display-5 m-0 text-primary">Ai<span class="text-secondary">Cam</span></h1>
                         <h1 class="display-5 mb-0">شركة تركيب كاميرات مراقبة في مصر</h1>
                     </div>
-                    <p class="mb-4">تأسست منذ سنوات طويلة في مصر متخصصون في تقديم حلول الاعمال للمؤسسات والشركات والمكاتب
+                    <p class="mb-4">متخصصون في تقديم حلول الاعمال للمؤسسات والشركات والمكاتب
                         والافراد والمصانع والفيلات والمنازل في مجال خدمات الانظمة الامنية . و لدينا فريق من الفنيين على أعلى
                         مستوى من الكفاءة والخبرة.</p>
-                    <div class="row g-3">
+                    <!-- <div class="row g-3">
+                       
                         <div class="col-sm-6 wow zoomIn" data-wow-delay="0.6s">
                             <div class="bg-primary d-flex flex-column justify-content-center text-center border-bottom border-5 border-secondary rounded p-3"
                                 style="height: 200px;">
                                 <i class="fa fa-star fa-4x text-white mb-4"></i>
-                                <h4 class="text-white mb-0">سنه خبره 15</h4>
+                                <h4 class="text-white mb-0">15 سنه خبره</h4>
                             </div>
                         </div>
                         <div class="col-sm-6 wow zoomIn" data-wow-delay="0.9s">
@@ -179,6 +229,11 @@
                                 <h4 class="text-white mb-0">الحائز</h4>
                             </div>
                         </div>
+                    </div> -->
+                  
+                    <div class="video-container mt-4">
+                        <iframe width="100%" height="315" src="https://www.youtube.com/embed/BBwEQ6uUrRk" frameborder="0"
+                            allowfullscreen></iframe>
                     </div>
                 </div>
             </div>
@@ -200,7 +255,7 @@
     
                 <!-- Introductory Paragraph -->
                 <p class="mb-4" style="font-size: 1.2em; color: #333;">
-                    📌 خبرة تتجاوز 10 سنوات في تقديم حلول متكاملة بجميع أنحاء القاهرة ومحافظات مصر!
+                    📌 خبرة في تقديم حلول متكاملة بجميع أنحاء القاهرة ومحافظات مصر!
                 </p>
                 <p class="mb-4" style="font-size: 1.1em; color: #333;">
                     نحن متخصصون في تقديم أفضل الخدمات لتلبية احتياجاتكم الأمنية والإدارية بأعلى جودة وأحدث التقنيات:
@@ -233,7 +288,7 @@
                 <!-- Benefits Section -->
                 <h4 class="text-primary mt-5">💼 لماذا تختارنا؟</h4>
                 <ul class="list-unstyled mt-3" style="font-size: 1.1em; line-height: 1.8; color: #333;">
-                    <li>✅ أكثر من 10 سنوات من الخبرة.</li>
+                    <li>✅ خبره في المحال منذ زمن.</li>
                     <li>✅ خدمات متكاملة تناسب جميع القطاعات.</li>
                     <li>✅ أحدث التقنيات بأفضل الأسعار.</li>
                     <li>✅ فريق عمل محترف ومدرب على أعلى مستوى.</li>
@@ -290,7 +345,7 @@
                 <div class="col-lg-3 col-md-6">
                     <h3 class="text-white mb-4">تواصل معنا</h3>
                     <p class="mb-2"><i class="bi bi-geo-alt text-primary me-2"></i>العبور - الحي الثاني - سنترال وي</p>
-                    <p class="mb-2"><i class="bi bi-envelope-open text-primary me-2"></i>mohammed.sayed.ward@gmail.com</p>
+                    <p class="mb-2"><i class="bi bi-envelope-open text-primary me-2"></i>aicameg100@gmail.com</p>
                     <p class="mb-2"><i class="bi bi-telephone text-primary me-2"></i>01206533334</p>
                     <p class="mb-0"><i class="bi bi-telephone text-primary me-2"></i>01040893883</p>
                 </div>
@@ -299,19 +354,43 @@
                 <div class="col-lg-3 col-md-6">
                     <h3 class="text-white mb-4">تابعنا</h3>
                     <div class="d-flex">
-                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://x.com"><i
-                                class="fab fa-twitter"></i></a>
-                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.facebook.com/"><i
+                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.facebook.com/share/1WicyDrQWG/"><i
                                 class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.youtube.com/@Ai_Cam-1"><i
+                                class="fab fa-youtube"></i></a>
+                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.instagram.com/aicam333/"><i
+                                class="fab fa-instagram"></i></a>
                         <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.linkedin.com"><i
                                 class="fab fa-linkedin-in"></i></a>
-                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://www.instagram.com"><i
-                                class="fab fa-instagram"></i></a>
+                        <a class="btn btn-primary btn-lg-square rounded me-2" href="https://x.com"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    
+    <style>
+        /* Custom styles to further reduce the footer size */
+        .container-fluid.bg-dark {
+            padding: 1.5rem 0;
+            /* Minimal footer padding */
+        }
+    
+        .container.pt-2 {
+            padding-top: 1rem;
+            /* Even smaller top padding */
+        }
+    
+        .row.g-2 {
+            gap: 0.5rem;
+            /* Minimal gap between columns */
+        }
+    
+        .text-light {
+            font-size: 0.8rem;
+            /* Smaller font size for footer text */
+        }
+    </style>
     
     <!-- Footer Bottom -->
     <div class="container-fluid bg-primary text-light py-4">
@@ -328,10 +407,9 @@
             </div>
         </div>
     </div>
-    
+    <!-- Footer End -->
     <!-- Back to Top -->
     <a href="#" class="btn btn-lg btn-secondary btn-lg-square rounded back-to-top"><i class="bi bi-arrow-up"></i></a>
-    
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -342,9 +420,6 @@
     
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
-
-
-    
 
 
 <!DOCTYPE html>
@@ -433,12 +508,26 @@
             <i class="fas fa-phone-alt"></i>
         </a>
 
-        <!-- WhatsApp Button -->
-        <a href="https://web.whatsapp.com/send?phone=201206533334&text=" class="whatsapp-btn" target="_blank"
-            aria-label="Open WhatsApp Chat">
+        
+        <a id="whatsapp-link" class="whatsapp-btn" target="_blank" aria-label="Open WhatsApp Chat">
             <i class="fab fa-whatsapp"></i>
         </a>
+        
+        <script>
+            // Detect device type and update the WhatsApp link
+            const whatsappNumber = "201206533334";
+            const message = ""; // Pre-fill a message if desired
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const whatsappLink = isMobile
+                ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+                : `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(message)}`;
+
+            document.getElementById("whatsapp-link").href = whatsappLink;
+        </script>
+
     </div>
+
+    
 
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
